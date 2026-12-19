@@ -12,6 +12,7 @@ using Mcl.Core.Dotnetdetour.Features.GameTweaks;
 using Mcl.Core.Dotnetdetour.Features.GeneralHooks;
 using Mcl.Core.Dotnetdetour.Models.Config;
 using Mcl.Core.Dotnetdetour.UI.Injector;
+using Mcl.Core.Dotnetdetour.UI.Themes;
 using Mcl.Core.NeteaseProtocol;
 using Mcl.Core.Tools;
 using Mcl.Core.Updater;
@@ -148,6 +149,9 @@ namespace System.Runtime.CompilerServices
             
             Mcl.Core.Dotnetdetour.Utilities.Diagnostics.LauncherLogging.Configure(false, false, WpfConfig.LauncherRootDirectory);
             ConfigManager.Load();
+
+            // Install a class-level handler so every MCL-owned WPF window gets native Windows blur.
+            FluentTheme.EnableWindowBackdrops();
 
             // Must run before InitMpay installs the full hook set: enables the opt-in WebView2 backend
             // and validates the Runtime, or leaves the default CefSharp hooks active as a fallback.
