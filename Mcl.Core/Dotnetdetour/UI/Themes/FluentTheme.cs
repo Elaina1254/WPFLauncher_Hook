@@ -3,7 +3,6 @@ using System.Linq;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Media;
-using Mcl.Core.Dotnetdetour.UI.Themes;
 
 namespace Mcl.Core.Dotnetdetour.UI.Themes;
 
@@ -26,9 +25,10 @@ public static class FluentTheme
         var ns = window.GetType().Namespace ?? string.Empty;
         if (!ns.StartsWith("Mcl.Core.Dotnetdetour.UI", StringComparison.Ordinal)) return;
 
-        // Keep the existing layout and window chrome; only make the shared window surface translucent.
-        if (window.TryFindResource("WindowBackgroundBrush") is Brush)
-            window.SetResourceReference(Control.BackgroundProperty, "WindowBackgroundBrush");
+        // Ensure code-created windows receive the same scoped Fluent resources as XAML windows.
+        Apply(window);
+        // Keep the existing layout and window chrome; only use the shared translucent surface.
+        window.SetResourceReference(Control.BackgroundProperty, "WindowBackgroundBrush");
         WindowBackdrop.Apply(window);
     }
 
